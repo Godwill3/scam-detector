@@ -141,21 +141,21 @@ export default function App() {
               </p>
             </section>
 
-            <Tabs defaultValue="text" className="w-full flex flex-col" onValueChange={setActiveTab}>
-              <TabsList className="flex w-full mb-6 p-1 bg-muted rounded-lg">
+            <Tabs defaultValue="text" className="w-full" onValueChange={setActiveTab}>
+              <TabsList className="mb-6">
                 <TabsTrigger 
                   value="text" 
-                  className="flex-1 flex items-center justify-center gap-2 py-2 data-active:text-blue-600 dark:data-active:text-blue-400"
+                  className="data-active:text-blue-600 dark:data-active:text-blue-400"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  <span className="text-sm sm:text-base">Message</span>
+                  <span>Message</span>
                 </TabsTrigger>
                 <TabsTrigger 
                   value="audio" 
-                  className="flex-1 flex items-center justify-center gap-2 py-2 data-active:text-violet-600 dark:data-active:text-violet-400"
+                  className="data-active:text-violet-600 dark:data-active:text-violet-400"
                 >
                   <Mic className="h-4 w-4" />
-                  <span className="text-sm sm:text-base">Voice Note</span>
+                  <span>Voice Note</span>
                 </TabsTrigger>
               </TabsList>
 
