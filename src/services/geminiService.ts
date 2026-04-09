@@ -48,21 +48,29 @@ export async function analyzeText(text: string): Promise<AnalysisResult> {
     model: "gemini-3-flash-preview",
     contents: [
       {
-        text: `Analyze the following message for potential scam indicators. 
-        Look for:
-        - Urgency or threats (e.g., "emergency", "account locked")
-        - Requests for money or sensitive info
-        - Too-good-to-be-true offers (e.g., fake job listings)
-        - Unusual language or grammar
-        - Impersonation of authority or family members
-        
-        Message: "${text}"`,
+        parts: [
+          {
+            text: `Analyze the following message for potential scam indicators. 
+            Look for:
+            - Urgency or threats (e.g., "emergency", "account locked", "legal action")
+            - Requests for money, gift cards, or sensitive personal/financial info
+            - Too-good-to-be-true offers (e.g., fraudulent job listings, lottery wins)
+            - Unusual language, grammar, or "synthetic" AI-generated text patterns
+            - Impersonation of authority, banks, or family members
+            - Suspicious links or redirection tactics
+            
+            Message to analyze:
+            ---
+            ${text}
+            ---`,
+          },
+        ],
       },
     ],
     config: {
       responseMimeType: "application/json",
       responseSchema: ANALYSIS_SCHEMA,
-      systemInstruction: "You are an expert scam detection AI. Your goal is to protect vulnerable users from online fraud, deepfakes, and deceptive job listings. Be thorough and objective.",
+      systemInstruction: "You are an expert scam detection AI. Your goal is to protect vulnerable users from online fraud, phishing, and deceptive job listings. Be thorough, objective, and look for subtle psychological manipulation.",
     },
   });
 
